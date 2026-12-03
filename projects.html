@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects • Cyprien Temateu</title>
-  <meta name="description" content="Real-world DevOps projects in AWS, Kubernetes, Terraform, CI/CD automation, and cloud infrastructure.">
+  <meta name="description" content="Cloud engineering, DevOps, DevSecOps, cybersecurity, and cloud security projects by Cyprien Temateu.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -74,9 +74,9 @@
   </header>
 
   <section class="hero-section">
-    <h1 class="hero-title">DevOps Projects</h1>
+    <h1 class="hero-title">Cloud, DevOps & Cybersecurity Projects</h1>
     <p class="hero-subtitle">
-      Real-world implementations in AWS, Kubernetes, Terraform, CI/CD automation, and cloud infrastructure
+      Hands-on projects in cloud engineering, DevOps automation, DevSecOps, cybersecurity, and cloud security
     </p>
   </section>
 
@@ -84,10 +84,82 @@
     <section class="skills-section">
       <div class="section-header">
         <h2 class="section-title">Featured Work</h2>
-        <p class="section-subtitle">Hands-on DevOps engineering projects</p>
+        <p class="section-subtitle">Engineering secure cloud environments, automating delivery, and strengthening infrastructure</p>
       </div>
 
       <div class="skills-grid">
+
+        <!-- FEATURED PROJECT 1: REVIVE DEVSECOPS PIPELINE -->
+        <div class="skill-category">
+          <div class="skill-category-header">
+            <span class="skill-category-icon">🛡️</span>
+            <h3 class="skill-category-title">Revive DevSecOps Pipeline</h3>
+          </div>
+          <p class="project-description">
+            A six-service microservices e-commerce application rebuilt around a security-focused
+            GitHub Actions CI pipeline and a separate GitOps delivery workflow. The pipeline adds
+            security and software-supply-chain checks before application images are deployed to
+            Kubernetes through Helm and ArgoCD.
+          </p>
+          <ul class="project-list">
+            <li>Secrets scanning and static application security testing (SAST)</li>
+            <li>Software composition and dependency vulnerability scanning</li>
+            <li>Container image scanning and software bill of materials (SBOM) generation</li>
+            <li>Container image signing with Cosign</li>
+            <li>Helm-based deployment managed through ArgoCD on Kubernetes</li>
+          </ul>
+          <p class="tech"><strong>Tech:</strong> GitHub Actions, Gitleaks, SonarCloud, Semgrep, Trivy, Syft, Cosign, Docker, Helm, ArgoCD, Kubernetes</p>
+          <a href="https://github.com/cyprientemateu/cyprien-ecommerce-project"
+             target="_blank" rel="noopener noreferrer" class="project-link">Application & CI Repository</a>
+          <a href="https://github.com/cyprientemateu/cyprien-ecommerce-project-automation"
+             target="_blank" rel="noopener noreferrer" class="project-link">GitOps & CD Repository</a>
+        </div>
+
+        <!-- FEATURED PROJECT 2: CYBER DEFENSE LAB -->
+        <div class="skill-category">
+          <div class="skill-category-header">
+            <span class="skill-category-icon">🔐</span>
+            <h3 class="skill-category-title">Cyber Defense Lab — Active Directory on AWS</h3>
+          </div>
+          <p class="project-description">
+            An automated Active Directory lab environment on AWS, provisioned from a single
+            Terraform apply. Ansible then applies CIS-based hardening to Windows and Linux systems,
+            while network segmentation separates access according to system roles.
+          </p>
+          <ul class="project-list">
+            <li>Automated AWS lab provisioning with Terraform</li>
+            <li>Active Directory environment deployment</li>
+            <li>Ansible-based CIS-aligned hardening for Windows and Linux</li>
+            <li>Role-based network segmentation</li>
+            <li>Repeatable infrastructure and configuration automation</li>
+          </ul>
+          <p class="tech"><strong>Tech:</strong> AWS, Terraform, Ansible, Active Directory, Windows Server, Linux, CIS Benchmarks</p>
+          <p class="tech"><strong>Repository:</strong> Private GitHub repository — source access is restricted.</p>
+        </div>
+
+        <!-- FEATURED PROJECT 3: NETDEVOPS AUTOMATION -->
+        <div class="skill-category">
+          <div class="skill-category-header">
+            <span class="skill-category-icon">📡</span>
+            <h3 class="skill-category-title">NetDevOps Automation Framework</h3>
+          </div>
+          <p class="project-description">
+            Python-based automation framework for Cisco IOS-XE that manages network configuration,
+            detects configuration drift, validates desired state, and supports controlled remediation.
+            It also provides RESTCONF-based validation and a Flask dashboard for compliance visibility.
+          </p>
+          <ul class="project-list">
+            <li>Netmiko-based Cisco IOS-XE configuration automation</li>
+            <li>YAML inventory, Jinja2 templates, and schema validation</li>
+            <li>Configuration drift detection and automatic remediation</li>
+            <li>RESTCONF validation, configuration backups, and audit logging</li>
+            <li>Flask compliance dashboard and scheduled compliance jobs</li>
+          </ul>
+          <p class="tech"><strong>Tech:</strong> Python, Netmiko, Cisco IOS-XE, RESTCONF, Flask, YAML, Jinja2</p>
+          <a href="https://github.com/cyprientemateu/python-netmiko-devnet-cisco-automation-lab"
+             target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub</a>
+        </div>
+
 
         <!-- PROJECT 1 -->
         <div class="skill-category">
@@ -164,41 +236,6 @@
           </ul>
           <p class="tech"><strong>Tech:</strong> Cisco Packet Tracer, VLSM, Networking</p>
         </div>
-
-        <!-- PROJECT 5 -->
-        <div class="skill-category">
-          <div class="skill-category-header">
-            <span class="skill-category-icon">🚀</span>
-            <h3 class="skill-category-title">NetDevOps Automation Framework</h3>
-          </div>
-
-          <p class="project-description">
-            Production-grade network automation framework with YAML-driven inventory,
-            Jinja2 templating, compliance validation, drift detection, automated remediation,
-            structured logging, config archival, dry-run mode, and modular architecture.
-            Includes GitHub Actions CI/CD pipeline.
-            </p>
-
-            <ul class="project-list">
-              <li>YAML-driven inventory management</li>
-              <li>Jinja2 configuration templating</li>
-              <li>Compliance validation & drift detection</li>
-              <li>Automated remediation workflows</li>
-              <li>Structured logging & config backups</li>
-              <li>GitHub Actions CI/CD integration</li>
-            </ul>
-
-            <p class="tech">
-              <strong>Tech:</strong>
-              Python, Netmiko, Jinja2, YAML, Cisco IOS-XE, GitHub Actions
-            </p>
-
-            <a href="https://github.com/cyprientemateu/python-netmiko-devnet-cisco-automation-lab"
-              target="_blank"
-              class="project-link">
-              View on GitHub
-            </a>
-          </div>
 
       </div>
     </section>
