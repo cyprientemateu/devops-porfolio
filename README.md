@@ -365,9 +365,9 @@ Preserved for future use in projects or portfolio enhancements:
 - GitHub contribution snake animation
 
 ### **Social & Professional Links**
-- 🐙 **GitHub**: https://github.com/cyprientemateu
-- 💼 **LinkedIn**: https://linkedin.com/in/cctemateu/
-- 🐳 **DockerHub**: https://hub.docker.com/u/cyprientemateu
+- 🐙 **GitHub**: [GitHub Profile](https://github.com/cyprientemateu)
+- 💼 **LinkedIn**: [LinkedIn Profile](https://linkedin.com/in/cctemateu/)
+- 🐳 **DockerHub**: [DockerHub Profile](https://hub.docker.com/u/cyprientemateu)
 - 📧 **Email**: cyprien.temateu@yahoo.com
 
 ---
