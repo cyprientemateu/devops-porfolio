@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact • Cyprien Temateu</title>
-  <meta name="description" content="Contact Cyprien Temateu for DevOps projects or consulting.">
+  <title>Contact | Cyprien Temateu — Cloud, DevOps &amp; Cybersecurity Engineer</title>
+  <meta name="description" content="Contact Cyprien Temateu, a Cloud, DevOps &amp; Cybersecurity Engineer in the Dallas–Fort Worth area, for engineering opportunities and technical collaborations.">
+  <meta name="keywords" content="Cyprien Temateu, Cloud Engineer, DevOps Engineer, Cybersecurity Engineer, DevSecOps, AWS, Terraform, Kubernetes, Dallas Fort Worth">
+  <meta name="author" content="Cyprien Temateu">
+  <meta property="og:title" content="Contact | Cyprien Temateu — Cloud, DevOps &amp; Cybersecurity Engineer">
+  <meta property="og:description" content="Connect with Cyprien Temateu about cloud engineering, DevOps, cybersecurity, and DevSecOps opportunities.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -19,6 +24,7 @@
     .nav-link:hover { color: #66d9ef; background: rgba(102,217,239,0.1); }
     .nav-link.active { color: #a6e22e; background: rgba(166,226,46,0.1); }
     .mobile-menu-btn { display: none; background: none; border: none; color: #66d9ef; font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+    .mobile-menu-btn:focus-visible, .nav-link:focus-visible, .connect-card:focus-visible, .resume-button:focus-visible, .contact-form button:focus-visible { outline: 2px solid #a6e22e; outline-offset: 3px; }
 
     .hero-section { 
       padding: 120px 0 80px; 
@@ -62,9 +68,15 @@
     .contact-item a:hover { color:#a6e22e; text-decoration:underline; }
     
     .contact-form { display:flex; flex-direction:column; gap:1rem; }
-    .contact-form input, .contact-form textarea { padding:0.8rem; border-radius:10px; border:1px solid rgba(102,217,239,0.2); background:rgba(255,255,255,0.05); color:#f0f0f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:1rem; transition:all 0.3s ease; }
-    .contact-form input:focus, .contact-form textarea:focus { outline:none; border-color:#66d9ef; background:rgba(255,255,255,0.08); }
+    .contact-form label { color:#a6e22e; font-weight:600; margin-bottom:-0.65rem; }
+    .contact-form input, .contact-form textarea { width:100%; padding:0.8rem; border-radius:10px; border:1px solid rgba(102,217,239,0.2); background:rgba(255,255,255,0.05); color:#f0f0f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:1rem; transition:all 0.3s ease; }
+    .contact-form input:focus, .contact-form textarea:focus { outline:2px solid rgba(102,217,239,0.35); border-color:#66d9ef; background:rgba(255,255,255,0.08); }
     .contact-form input::placeholder, .contact-form textarea::placeholder { color:#f0f0f0; opacity:0.5; }
+    .contact-form textarea { resize:vertical; min-height:140px; }
+    .form-status { min-height:1.5rem; color:#a6e22e; font-size:0.95rem; }
+    .form-status.error { color:#ff9b9b; }
+    .honeypot { position:absolute; left:-5000px; width:1px; height:1px; overflow:hidden; }
+    .contact-item a[href^="tel:"] { color:#66d9ef; text-decoration:none; }
     .contact-form button { padding:1rem; border:none; border-radius:10px; background:linear-gradient(135deg,#66d9ef,#a6e22e); color:#0e0e0e; font-weight:600; font-size:1rem; cursor:pointer; transition:all 0.3s ease; }
     .contact-form button:hover { transform:translateY(-2px); box-shadow:0 5px 15px rgba(102,217,239,0.3); }
 
@@ -99,9 +111,11 @@
     .footer-text { color:#f0f0f0; opacity:0.7; font-size:0.9rem; }
 
     @media (max-width:768px) { 
-      .nav-links{display:none;} 
-      .mobile-menu-btn{display:block;} 
-      .skills-grid{grid-template-columns:1fr;} 
+      .nav-links{display:none; position:absolute; top:100%; left:0; right:0; padding:1rem 2rem 1.25rem; background:rgba(14,14,14,0.98); border-bottom:1px solid rgba(102,217,239,0.2); flex-direction:column; gap:0.5rem; align-items:stretch;}
+      .nav-links.open{display:flex;}
+      .nav-link{display:block; text-align:center;}
+      .mobile-menu-btn{display:block;}
+      .skills-grid{grid-template-columns:1fr;}
       .connect-grid{grid-template-columns:1fr;}
     }
     @media (max-width:480px) { 
@@ -117,14 +131,14 @@
   <header class="header-nav">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">Cyprien Temateu</a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="primary-navigation">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="skills.html" class="nav-link">Skills</a>
         <a href="contact.html" class="nav-link active">Contact</a>
       </nav>
-      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <button class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation" onclick="toggleMenu()">☰</button>
     </div>
   </header>
 
@@ -132,7 +146,7 @@
   <section class="hero-section">
     <div class="hero-container">
       <h1 class="hero-title">Get in Touch</h1>
-      <p class="hero-subtitle">I'm open to opportunities, collaborations, or consulting. Reach out using the form below or my contact details.</p>
+      <p class="hero-subtitle">Let's connect about cloud engineering, DevOps, cybersecurity, and DevSecOps opportunities. I'm open to professional conversations, technical collaborations, and roles where I can help build and secure reliable infrastructure.</p>
     </div>
   </section>
 
@@ -142,7 +156,7 @@
     <section class="skills-section">
       <div class="section-header">
         <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">Find me on these platforms and let's start a conversation</p>
+        <p class="section-subtitle">Reach me directly or explore my engineering work and professional profile.</p>
       </div>
 
       <div class="connect-grid">
@@ -153,37 +167,37 @@
           </div>
           <h3 class="connect-card-title">Email</h3>
           <div class="connect-card-link">cctemateu@gmail.com</div>
-          <p class="connect-card-description">Send me a direct email for project inquiries, collaborations, or any questions.</p>
+          <p class="connect-card-description">For career opportunities, engineering discussions, and professional inquiries.</p>
         </a>
 
         <!-- GitHub Card -->
-        <a href="https://github.com/cyprientemateu" target="_blank" class="connect-card">
+        <a href="https://github.com/cyprientemateu" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-card-icon">
             <i class="fa-brands fa-github"></i>
           </div>
           <h3 class="connect-card-title">GitHub</h3>
           <div class="connect-card-link">cyprientemateu</div>
-          <p class="connect-card-description">Explore my code repositories, DevOps projects, and open-source contributions.</p>
+          <p class="connect-card-description">Explore cloud infrastructure, automation, Kubernetes, and DevSecOps projects.</p>
         </a>
 
         <!-- LinkedIn Card -->
-        <a href="https://www.linkedin.com/in/cctemateu/" target="_blank" class="connect-card">
+        <a href="https://www.linkedin.com/in/cctemateu/" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-card-icon">
             <i class="fa-brands fa-linkedin"></i>
           </div>
           <h3 class="connect-card-title">LinkedIn</h3>
           <div class="connect-card-link">cctemateu</div>
-          <p class="connect-card-description">Connect with me professionally and stay updated on my career journey.</p>
+          <p class="connect-card-description">Connect with me professionally and follow my work across cloud, DevOps, and cybersecurity.</p>
         </a>
 
         <!-- DockerHub Card -->
-        <a href="https://hub.docker.com/u/cyprientemateu" target="_blank" class="connect-card">
+        <a href="https://hub.docker.com/u/cyprientemateu" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-card-icon">
             <i class="fa-brands fa-docker"></i>
           </div>
           <h3 class="connect-card-title">DockerHub</h3>
           <div class="connect-card-link">cyprientemateu</div>
-          <p class="connect-card-description">Check out my Docker images and containerized applications.</p>
+          <p class="connect-card-description">View container images and artifacts supporting my hands-on engineering projects.</p>
         </a>
       </div>
     </section>
@@ -192,7 +206,7 @@
     <section class="skills-section">
       <div class="section-header">
         <h2 class="section-title">Send a Message</h2>
-        <p class="section-subtitle">Or use the contact form below to reach out directly</p>
+        <p class="section-subtitle">Send a message about an opportunity, project, or technical collaboration. I'll follow up by email.</p>
       </div>
       
       <div class="skills-grid">
@@ -203,9 +217,10 @@
             <h3 class="skill-category-title">Contact Details</h3>
           </div>
           <div class="contact-item"><strong>Name:</strong> Cyprien Carlos Temateu</div>
-          <div class="contact-item"><strong>Phone:</strong> 832-416-6594</div>
+          <div class="contact-item"><strong>Phone:</strong> <a href="tel:+18324166594">832-416-6594</a></div>
           <div class="contact-item"><strong>Email:</strong> <a href="mailto:cctemateu@gmail.com">cctemateu@gmail.com</a></div>
-          <div class="contact-item"><strong>Service Area:</strong> Dallas, Kaufman & Rockwall County</div>
+          <div class="contact-item"><strong>Location:</strong> Dallas–Fort Worth, Texas</div>
+          <div class="contact-item"><strong>Service Area:</strong> Dallas, Kaufman &amp; Rockwall County</div>
         </div>
 
         <!-- Contact Form -->
@@ -214,11 +229,22 @@
             <span class="skill-category-icon">✉️</span>
             <h3 class="skill-category-title">Quick Message</h3>
           </div>
-          <form action="mailto:cctemateu@gmail.com" method="POST" enctype="text/plain" class="contact-form">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-            <button type="submit">Send Message</button>
+          <!-- Form submissions are handled by Formspree. -->
+          <form action="https://formspree.io/f/mgaywbeb" method="POST" class="contact-form" id="contact-form">
+            <div class="honeypot" aria-hidden="true">
+              <label for="company-website">Leave this field empty</label>
+              <input id="company-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+            <label for="contact-name">Your Name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Enter your name" autocomplete="name" required>
+            <label for="contact-email">Your Email</label>
+            <input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" type="text" name="subject" placeholder="What would you like to discuss?" required>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <button type="submit" id="contact-submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -232,14 +258,14 @@
         </div>
         <h2 class="resume-title">Download My Resume</h2>
         <p class="resume-description">
-          Get a comprehensive overview of my skills, experience, certifications, and professional background in DevOps and Cloud Infrastructure.
+          Review my experience, hands-on projects, and technical background across cloud engineering, DevOps, cybersecurity, and infrastructure automation.
         </p>
         <div class="resume-buttons">
-          <a class="resume-button resume-button-secondary" href="Cyprien_Temateu_Resume.pdf" target="_blank">
+          <a class="resume-button resume-button-secondary" href="Cyprien_Temateu_Resume.pdf" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-eye"></i>
             View Resume
           </a>
-          <a class="resume-button" href="Cyprien_Temateu_Resume.pdf" target="_blank" download>
+          <a class="resume-button" href="Cyprien_Temateu_Resume.pdf" download>
             <i class="fa-solid fa-file-arrow-down"></i>
             Download Resume
           </a>
@@ -252,18 +278,67 @@
     <div class="footer-content">
       <h3 class="footer-title">Connect with Me</h3>
       <div class="social-links">
-        <a href="https://github.com/cyprientemateu" target="_blank" class="social-link">GitHub</a>
-        <a href="https://hub.docker.com/u/cyprientemateu" target="_blank" class="social-link">DockerHub</a>
-        <a href="https://linkedin.com/in/cctemateu/" target="_blank" class="social-link">LinkedIn</a>
+        <a href="https://github.com/cyprientemateu" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+        <a href="https://hub.docker.com/u/cyprientemateu" target="_blank" rel="noopener noreferrer" class="social-link">DockerHub</a>
+        <a href="https://linkedin.com/in/cctemateu/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
       </div>
-      <p class="footer-text">&copy; 2026 Cyprien Temateu | Cloud, DevOps & Cybersecurity Portfolio</p>
+      <p class="footer-text">&copy; 2026 Cyprien Temateu | Cloud, DevOps &amp; Cybersecurity Engineer</p>
     </div>
   </footer>
 
   <script>
-    function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('active');}
-    function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('active');}
-    document.querySelectorAll('.sidebar-nav-item').forEach(link=>{link.addEventListener('click',closeSidebar);});
+    function toggleMenu() {
+      const menu = document.getElementById('primary-navigation');
+      const button = document.querySelector('.mobile-menu-btn');
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    document.querySelectorAll('#primary-navigation .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('primary-navigation').classList.remove('open');
+        document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitButton = document.getElementById('contact-submit');
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const endpoint = contactForm.getAttribute('action');
+
+      if (contactForm.querySelector('[name="_gotcha"]').value) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      formStatus.textContent = '';
+      formStatus.classList.remove('error');
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          contactForm.reset();
+          formStatus.textContent = 'Thank you! Your message has been sent. I will get back to you by email.';
+        } else {
+          const result = await response.json().catch(() => ({}));
+          throw new Error(result.errors?.map(error => error.message).join(' ') || 'The message could not be sent. Please try again or email me directly.');
+        }
+      } catch (error) {
+        formStatus.textContent = error.message || 'Something went wrong. Please try again or email me directly.';
+        formStatus.classList.add('error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+      }
+    });
   </script>
 
 </body>

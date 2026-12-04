@@ -1,0 +1,6 @@
+#temp files
+*.tmp
+temp_files/
+
+#copy files
+* copy.*
