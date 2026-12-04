@@ -244,7 +244,6 @@
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
             <button type="submit" id="contact-submit">Send Message</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -302,43 +301,6 @@
       });
     });
 
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-    const submitButton = document.getElementById('contact-submit');
-
-    contactForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const endpoint = contactForm.getAttribute('action');
-
-      if (contactForm.querySelector('[name="_gotcha"]').value) return;
-
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
-      formStatus.textContent = '';
-      formStatus.classList.remove('error');
-
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          body: new FormData(contactForm),
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-          contactForm.reset();
-          formStatus.textContent = 'Thank you! Your message has been sent. I will get back to you by email.';
-        } else {
-          const result = await response.json().catch(() => ({}));
-          throw new Error(result.errors?.map(error => error.message).join(' ') || 'The message could not be sent. Please try again or email me directly.');
-        }
-      } catch (error) {
-        formStatus.textContent = error.message || 'Something went wrong. Please try again or email me directly.';
-        formStatus.classList.add('error');
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = 'Send Message';
-      }
-    });
   </script>
 
 </body>
